@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechServices - Portal de Atendimento</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <nav class="nav">
+            <div class="container">
+                <div class="nav__wrapper">
+                    <div class="nav__brand">
+                        <div class="nav__logo-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <span class="nav__title">Tech<span>Services</span></span>
+                    </div>
+                    
+                    <button class="nav__toggle" id="menuToggle" aria-label="Menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <ul class="nav__menu" id="navMenu">
+                        <li><a href="#" class="nav__link active">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a></li>
+                        <li><a href="#" class="nav__link">
+                            <i class="fas fa-ticket-alt"></i> Meus Chamados
+                        </a></li>
+                        <li><a href="#form-chamado" class="nav__link nav__link--highlight">
+                            <i class="fas fa-plus-circle"></i> Abrir Chamado
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <main class="main">
+        <div class="container">
+            <!-- HERO / BANNER -->
+            <section class="hero">
+                <div class="hero__content">
+                    <div class="hero__text">
+                        <span class="hero__badge">
+                            <i class="fas fa-rocket"></i> Suporte 24/7
+                        </span>
+                        <h1 class="hero__title">Bem-vindo ao <br><span>Portal TechServices</span></h1>
+                        <p class="hero__description">
+                            Abra chamados, acompanhe seu andamento e resolva problemas 
+                            de forma rápida e eficiente.
+                        </p>
+                        <div class="hero__buttons">
+                            <a href="#form-chamado" class="btn btn--primary btn--large">
+                                <i class="fas fa-plus"></i> Abrir Chamado
+                            </a>
+                            <a href="#" class="btn btn--outline btn--large">
+                                <i class="fas fa-search"></i> Ver Chamados
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero__image">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712116.png" 
+                             alt="Tech support illustration" 
+                             class="hero__img">
+                    </div>
+                </div>
+            </section>
+
+            <!-- STATS -->
+            <section class="stats">
+                <div class="stats-grid">
+                    <div class="stat-card stat-card--primary">
+                        <div class="stat-card__icon">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <div class="stat-card__content">
+                            <span class="stat-card__label">Total</span>
+                            <span class="stat-card__value">127</span>
+                            <span class="stat-card__trend trend--up">
+                                <i class="fas fa-arrow-up"></i> 12%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card stat-card--success">
+                        <div class="stat-card__icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-card__content">
+                            <span class="stat-card__label">Resolvidos</span>
+                            <span class="stat-card__value">83</span>
+                            <span class="stat-card__trend trend--up">
+                                <i class="fas fa-arrow-up"></i> 8%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card stat-card--warning">
+                        <div class="stat-card__icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-card__content">
+                            <span class="stat-card__label">Em Andamento</span>
+                            <span class="stat-card__value">32</span>
+                            <span class="stat-card__trend trend--down">
+                                <i class="fas fa-arrow-down"></i> 3%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card stat-card--danger">
+                        <div class="stat-card__icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-card__content">
+                            <span class="stat-card__label">Urgentes</span>
+                            <span class="stat-card__value">12</span>
+                            <span class="stat-card__trend trend--up">
+                                <i class="fas fa-arrow-up"></i> 5%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FORMULÁRIO -->
+            <section class="chamado-form" id="form-chamado">
+                <div class="form__header">
+                    <h2 class="form__title">
+                        <i class="fas fa-pen-fancy"></i> Abrir Chamado
+                    </h2>
+                    <p class="form__subtitle">Preencha os campos abaixo para abrir um novo chamado de suporte</p>
+                </div>
+                
+                <form id="formSuporte" novalidate>
+                    <!-- Progresso -->
+                    <div class="form__progress">
+                        <div class="form__progress-bar" id="progressBar"></div>
+                        <span class="form__progress-label" id="progressLabel">0% completo</span>
+                    </div>
+                    
+                    <!-- Dados do Chamado -->
+                    <div class="form__section">
+                        <h3 class="form__section-title">
+                            <i class="fas fa-info-circle"></i> Dados do Chamado
+                        </h3>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="titulo" class="form__label">
+                                    Título <span class="form__required">*</span>
+                                </label>
+                                <div class="form__input-wrapper">
+                                    <i class="fas fa-heading form__input-icon"></i>
+                                    <input type="text" id="titulo" class="form__input" 
+                                           placeholder="Ex: Problema com acesso à VPN">
+                                </div>
+                                <span class="form__error" id="erroTitulo"></span>
+                            </div>
+                            
+                            <div class="form__group">
+                                <label for="categoria" class="form__label">
+                                    Categoria <span class="form__required">*</span>
+                                </label>
+                                <div class="form__input-wrapper">
+                                    <i class="fas fa-tag form__input-icon"></i>
+                                    <select id="categoria" class="form__select">
+                                        <option value="">Selecione...</option>
+                                        <option value="internet">🌐 Internet</option>
+                                        <option value="software">💻 Software</option>
+                                        <option value="hardware">🖥️ Hardware</option>
+                                        <option value="acesso">🔐 Acesso</option>
+                                        <option value="outros">📌 Outros</option>
+                                    </select>
+                                </div>
+                                <span class="form__error" id="erroCategoria"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label class="form__label">
+                                Prioridade <span class="form__required">*</span>
+                            </label>
+                            <div class="form__radio-group">
+                                <label class="form__radio form__radio--baixa">
+                                    <input type="radio" name="prioridade" value="baixa" checked>
+                                    <span class="form__radio-custom"></span>
+                                    <span class="form__radio-label">
+                                        <i class="fas fa-chevron-down"></i> Baixa
+                                    </span>
+                                </label>
+                                <label class="form__radio form__radio--media">
+                                    <input type="radio" name="prioridade" value="media">
+                                    <span class="form__radio-custom"></span>
+                                    <span class="form__radio-label">
+                                        <i class="fas fa-minus"></i> Média
+                                    </span>
+                                </label>
+                                <label class="form__radio form__radio--alta">
+                                    <input type="radio" name="prioridade" value="alta">
+                                    <span class="form__radio-custom"></span>
+                                    <span class="form__radio-label">
+                                        <i class="fas fa-chevron-up"></i> Alta
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Descrição -->
+                    <div class="form__section">
+                        <h3 class="form__section-title">
+                            <i class="fas fa-align-left"></i> Descrição
+                        </h3>
+                        
+                        <div class="form__group">
+                            <label for="descricao" class="form__label">
+                                Descreva o problema <span class="form__required">*</span>
+                            </label>
+                            <div class="form__input-wrapper">
+                                <i class="fas fa-pencil-alt form__input-icon form__input-icon--top"></i>
+                                <textarea id="descricao" class="form__textarea" 
+                                          placeholder="Descreva o problema em detalhes..."></textarea>
+                            </div>
+                            <span class="form__error" id="erroDescricao"></span>
+                            <span class="form__counter" id="contador">
+                                <i class="fas fa-font"></i> 0/1000 caracteres
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Dados do Usuário -->
+                    <div class="form__section">
+                        <h3 class="form__section-title">
+                            <i class="fas fa-user"></i> Dados do Usuário
+                        </h3>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="nome" class="form__label">
+                                    Nome completo <span class="form__required">*</span>
+                                </label>
+                                <div class="form__input-wrapper">
+                                    <i class="fas fa-user form__input-icon"></i>
+                                    <input type="text" id="nome" class="form__input" 
+                                           placeholder="Seu nome completo">
+                                </div>
+                                <span class="form__error" id="erroNome"></span>
+                            </div>
+                            
+                            <div class="form__group">
+                                <label for="email" class="form__label">
+                                    E-mail <span class="form__required">*</span>
+                                </label>
+                                <div class="form__input-wrapper">
+                                    <i class="fas fa-envelope form__input-icon"></i>
+                                    <input type="email" id="email" class="form__input" 
+                                           placeholder="seu@email.com">
+                                </div>
+                                <span class="form__error" id="erroEmail"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label for="telefone" class="form__label">
+                                Telefone
+                            </label>
+                            <div class="form__input-wrapper">
+                                <i class="fas fa-phone form__input-icon"></i>
+                                <input type="tel" id="telefone" class="form__input" 
+                                       placeholder="(00) 00000-0000">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Ações -->
+                    <div class="form__actions">
+                        <button type="reset" class="btn btn--secondary">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                        <button type="submit" class="btn btn--primary">
+                            <i class="fas fa-paper-plane"></i> Enviar Chamado
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <div class="footer__logo">
+                        <i class="fas fa-robot"></i>
+                        <span>Tech<span>Services</span></span>
+                    </div>
+                    <p class="footer__description">
+                        Soluções tecnológicas com excelência e inovação.
+                    </p>
+                    <div class="footer__social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer__links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#">Dashboard</a></li>
+                        <li><a href="#">Meus Chamados</a></li>
+                        <li><a href="#form-chamado">Abrir Chamado</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__links">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contato</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2026 TechServices. Todos os direitos reservados.</p>
+                <p>Feito com <i class="fas fa-heart" style="color: #EF4444;"></i> pela equipe TechServices</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
